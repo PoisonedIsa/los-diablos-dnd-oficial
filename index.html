@@ -2,7 +2,7 @@
 <html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1280, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>SANTA CONVENIENCIA — Archivo del Ministerio &amp; Hojas D&amp;D 5e</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -257,6 +257,38 @@
       #chronicleModal > div,
       #enemyModal > div {
         max-height: 94dvh !important;
+      }
+      #mobileBottomTabGrid {
+        gap: 2px !important;
+      }
+      #mobileBottomTabGrid .mobile-tab-btn {
+        padding: 0.35rem 0.15rem !important;
+        font-size: 10px !important;
+        letter-spacing: 0.02em !important;
+        min-width: 0;
+      }
+      #mobileBottomTabGrid .mobile-tab-btn span {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      body {
+        padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)) !important;
+      }
+      main,
+      section.tab-panel {
+        max-width: 100%;
+        overflow-x: clip;
+      }
+      .pillar-table td,
+      .pillar-table th {
+        word-break: break-word;
+      }
+      .pillar-action-btn {
+        min-width: 38px;
+        min-height: 38px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -650,16 +682,16 @@
   <!-- 1. BARRA SUPERIOR MINIMALISTA ESTILO NOCTRA / EX8                     -->
   <!-- ===================================================================== -->
   <header id="siteMainHeader" class="glass-nav sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand Sigil -->
-      <button type="button" data-public-view="inicio" class="flex items-center gap-3 shrink-0 group text-left">
-        <div class="w-8 h-8 rounded bg-stone-100 text-stone-950 flex items-center justify-center font-mono-num font-bold text-xs tracking-tighter shrink-0 group-hover:bg-[#72090F] group-hover:text-white transition">
+      <button type="button" data-public-view="inicio" class="flex items-center gap-2 sm:gap-3 min-w-0 group text-left">
+        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded bg-stone-100 text-stone-950 flex items-center justify-center font-mono-num font-bold text-[11px] sm:text-xs tracking-tighter shrink-0 group-hover:bg-[#72090F] group-hover:text-white transition">
           XIII
         </div>
-        <div class="leading-tight">
-          <div class="flex items-center gap-2">
-            <span class="font-editorial italic text-lg sm:text-xl font-semibold text-stone-100 tracking-tight">Santa <span class="text-wine">Conveniencia</span></span>
-            <span id="roleBadge" class="font-mono-num text-[11px] uppercase tracking-widest px-2 py-0.5 rounded bg-stone-900 border border-white/[0.12] text-stone-300">Público</span>
+        <div class="leading-tight min-w-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-editorial italic text-base sm:text-xl font-semibold text-stone-100 tracking-tight truncate">Santa <span class="text-wine">Conveniencia</span></span>
+            <span id="roleBadge" class="hidden sm:inline-flex font-mono-num text-[11px] uppercase tracking-widest px-2 py-0.5 rounded bg-stone-900 border border-white/[0.12] text-stone-300 shrink-0">Público</span>
           </div>
         </div>
       </button>
@@ -674,29 +706,29 @@
       </nav>
 
       <!-- Right Action Controls -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnSyncNow" title="Sincronizar con Google Sheets" class="px-2.5 py-1.5 rounded btn-luxury-outline font-mono-num text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btnSyncNow" title="Sincronizar con Google Sheets" class="hidden sm:flex px-2.5 py-1.5 rounded btn-luxury-outline font-mono-num text-[11px] uppercase tracking-wider items-center gap-1.5 shrink-0">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span class="hidden xl:inline">Sheet</span>
         </button>
 
-        <a id="linkOpenSheet" href="https://docs.google.com/spreadsheets/d/1M9CE0JyDbs0lUIiOnMpvqLL3uIaX_5NsDkV50HFEJQU/edit" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded bg-[#78917D]/15 hover:bg-[#78917D]/25 border border-[#78917D]/60 text-[#a3baaa] font-mono-num text-[11px] uppercase tracking-wider items-center gap-1.5 transition">
+        <a id="linkOpenSheet" href="https://docs.google.com/spreadsheets/d/1M9CE0JyDbs0lUIiOnMpvqLL3uIaX_5NsDkV50HFEJQU/edit" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 sm:px-3 py-1.5 rounded bg-[#78917D]/15 hover:bg-[#78917D]/25 border border-[#78917D]/60 text-[#a3baaa] font-mono-num text-[11px] uppercase tracking-wider items-center gap-1.5 transition shrink-0">
           <i data-lucide="table" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">Google Sheet</span>
         </a>
 
-        <button id="syncStatusBadge" type="button" title="Conectado con Google Sheets (clic para actualizar)" aria-label="Estado de conexión con Google Sheets" class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-white/[0.08] bg-white/[0.02] hover:border-white/[0.22] hover:bg-white/[0.06] transition cursor-pointer"><span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] transition-all"></span></button>
-          <button id="btnOpenLoginModal" class="px-4 py-1.5 rounded-sm btn-luxury-gold font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+        <button id="syncStatusBadge" type="button" title="Conectado con Google Sheets (clic para actualizar)" aria-label="Estado de conexión con Google Sheets" class="inline-flex items-center justify-center w-8 h-8 sm:w-7 sm:h-7 rounded-full border border-white/[0.08] bg-white/[0.02] hover:border-white/[0.22] hover:bg-white/[0.06] transition cursor-pointer shrink-0"><span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] transition-all"></span></button>
+        <button id="btnOpenLoginModal" class="px-2.5 sm:px-4 py-1.5 min-h-[36px] sm:min-h-0 rounded-sm btn-luxury-gold font-mono-num text-[11px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.16em] flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap">
           <span id="btnLoginLabel">Acceder</span>
-          <span>[↗]</span>
+          <span class="hidden sm:inline">[↗]</span>
         </button>
 
-        <button id="btnLogout" class="hidden px-3 py-1.5 rounded-sm bg-[#460408] hover:bg-[#72090F] border border-[#8f1119]/60 text-white font-mono-num text-[11px] uppercase tracking-wider font-semibold items-center gap-1.5 transition shrink-0 whitespace-nowrap">
+        <button id="btnLogout" class="hidden px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-sm bg-[#460408] hover:bg-[#72090F] border border-[#8f1119]/60 text-white font-mono-num text-[11px] uppercase tracking-wider font-semibold items-center gap-1.5 transition shrink-0 whitespace-nowrap">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Salir</span>
         </button>
 
-        <button id="btnToggleMobileMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavDrawer" class="lg:hidden p-2 rounded bg-stone-900 border border-white/[0.12] text-stone-200">
+        <button id="btnToggleMobileMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavDrawer" class="lg:hidden p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded bg-stone-900 border border-white/[0.12] text-stone-200 shrink-0">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1545,37 +1577,37 @@
     <!-- =================================================================== -->
     <!-- TAB 2: HOJA DE PERSONAJE COMPLETA DE D&D 5E (DOSSIER BEYOND HUMAN)  -->
     <!-- =================================================================== -->
-    <section id="tab-mi-diablo" class="tab-panel hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 space-y-4">
-      <div class="dm-only hidden luxury-card rounded px-4 py-2.5 flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-[#8f1119]/45">
-        <span class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-wine-bright font-bold">// MODO DM · INSPECCIÓN DE FICHA 5E</span>
-        <div class="flex items-center gap-2 flex-wrap">
+    <section id="tab-mi-diablo" class="tab-panel hidden max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-3 sm:pt-6 pb-24 space-y-3.5 sm:space-y-4">
+      <div class="dm-only hidden luxury-card rounded px-3 sm:px-4 py-2.5 flex-col sm:flex-row sm:items-center justify-between gap-2 border-[#8f1119]/45">
+        <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-wine-bright font-bold">// MODO DM · INSPECCIÓN DE FICHA 5E</span>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
           <label for="sheetCharacterSwitcher" class="font-mono-num text-[11px] uppercase text-stone-400 whitespace-nowrap">Personaje:</label>
-          <select id="sheetCharacterSwitcher" class="bg-stone-900 border border-[#8f1119]/45 rounded-sm px-3 py-1.5 text-xs text-stone-100 font-mono-num font-semibold"></select>
+          <select id="sheetCharacterSwitcher" class="w-full sm:w-auto max-w-full min-w-0 bg-stone-900 border border-[#8f1119]/45 rounded-sm px-3 py-1.5 text-xs text-stone-100 font-mono-num font-semibold"></select>
         </div>
       </div>
 
-      <div id="myCharacterDashboard" class="space-y-4"></div>
+      <div id="myCharacterDashboard" class="space-y-3.5 sm:space-y-4"></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- TAB 2B: HISTORIA DEL PERSONAJE, VÍNCULOS, DEFECTOS Y DIARIO         -->
     <!-- =================================================================== -->
-    <section id="tab-historia-pj" class="tab-panel hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 space-y-4">
-      <div class="dm-only hidden luxury-card rounded px-4 py-2.5 flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-[#B99A62]/45">
-        <span class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[#B99A62] font-bold">// MODO DM · HISTORIA Y DIARIO DEL PERSONAJE</span>
-        <div class="flex items-center gap-2 flex-wrap">
+    <section id="tab-historia-pj" class="tab-panel hidden max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-3 sm:pt-6 pb-24 space-y-3.5 sm:space-y-4">
+      <div class="dm-only hidden luxury-card rounded px-3 sm:px-4 py-2.5 flex-col sm:flex-row sm:items-center justify-between gap-2 border-[#B99A62]/45">
+        <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[#B99A62] font-bold">// MODO DM · HISTORIA Y DIARIO DEL PERSONAJE</span>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
           <label for="storyCharacterSwitcher" class="font-mono-num text-[11px] uppercase text-stone-400 whitespace-nowrap">Expediente:</label>
-          <select id="storyCharacterSwitcher" class="bg-stone-900 border border-[#B99A62]/45 rounded-sm px-3 py-1.5 text-xs text-stone-100 font-mono-num font-semibold"></select>
+          <select id="storyCharacterSwitcher" class="w-full sm:w-auto max-w-full min-w-0 bg-stone-900 border border-[#B99A62]/45 rounded-sm px-3 py-1.5 text-xs text-stone-100 font-mono-num font-semibold"></select>
         </div>
       </div>
 
-      <div id="myCharacterStoryDashboard" class="space-y-4"></div>
+      <div id="myCharacterStoryDashboard" class="space-y-3.5 sm:space-y-4"></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- TAB 3: JUGADORES Y GRUPOS DINÁMICOS                                 -->
     <!-- =================================================================== -->
-    <section id="tab-escuadrones" class="tab-panel hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-5">
+    <section id="tab-escuadrones" class="tab-panel hidden max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-4 sm:space-y-5">
       <div class="luxury-card hud-corners rounded-sm p-4 sm:px-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div id="squadFilterBar" class="flex flex-wrap items-center gap-1.5"></div>
@@ -1655,11 +1687,11 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-12 gap-1.5 text-xs">
-              <input id="dmInitEnemyName" type="text" placeholder="Enemigo / PNJ..." class="col-span-6 bg-stone-900 border border-stone-700 rounded-sm px-2.5 py-1.5 text-stone-100" />
-              <input id="dmInitEnemyScore" type="number" placeholder="Inic." class="col-span-2 bg-stone-900 border border-stone-700 rounded-sm px-2 py-1.5 text-stone-100 font-mono-num text-center" />
-              <input id="dmInitEnemyHp" type="text" placeholder="PG" class="col-span-2 bg-stone-900 border border-stone-700 rounded-sm px-2 py-1.5 text-stone-100 font-mono-num text-center" />
-              <button id="btnDmAddEnemyInit" type="button" class="col-span-2 rounded-sm bg-[#72090F] hover:bg-[#8f1119] text-white font-mono-num text-xs font-bold transition">+ Add</button>
+            <div class="grid grid-cols-2 sm:grid-cols-12 gap-2 sm:gap-1.5 text-xs">
+              <input id="dmInitEnemyName" type="text" placeholder="Enemigo / PNJ..." class="col-span-2 sm:col-span-6 bg-stone-900 border border-stone-700 rounded-sm px-2.5 py-1.5 text-stone-100" />
+              <input id="dmInitEnemyScore" type="number" placeholder="Inic." class="col-span-1 sm:col-span-2 bg-stone-900 border border-stone-700 rounded-sm px-2 py-1.5 text-stone-100 font-mono-num text-center" />
+              <input id="dmInitEnemyHp" type="text" placeholder="PG" class="col-span-1 sm:col-span-2 bg-stone-900 border border-stone-700 rounded-sm px-2 py-1.5 text-stone-100 font-mono-num text-center" />
+              <button id="btnDmAddEnemyInit" type="button" class="col-span-2 sm:col-span-2 py-2 sm:py-1.5 rounded-sm bg-[#72090F] hover:bg-[#8f1119] text-white font-mono-num text-xs font-bold transition">+ Add</button>
             </div>
 
             <div id="dmCombatInitList" class="space-y-1.5 max-h-[290px] overflow-y-auto pr-0.5"></div>
@@ -4673,8 +4705,8 @@
                   <span class="text-[11px] px-2 py-0.5 rounded-full bg-stone-900 border border-white/[0.08] text-stone-300">${c.jugador || 'Sin asignar'}</span>
                   <span class="font-mono-num text-[11px] px-2 py-0.5 rounded-full bg-[#B99A62]/15 border border-[#B99A62]/35 text-[#e6c98e]">${c.coins || '0 po'}</span>
                 </div>
-                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-stone-100 leading-tight truncate">${escHtml(c.nombre)}</h3>
-                <p class="text-xs text-stone-300 truncate">
+                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-stone-100 leading-tight break-words sm:truncate">${escHtml(c.nombre)}</h3>
+                <p class="text-xs text-stone-300 leading-snug sm:truncate">
                   <strong class="text-wine-bright">${escHtml(c.maldicion || 'Especie por elegir')}</strong> ·
                   <strong class="text-stone-100">${escHtml(c.clase || 'Clase por elegir')} Nv. ${c.nivel}</strong> ·
                   <span class="text-stone-400">${escHtml(c.trasfondo || 'Trasfondo por definir')}</span>
@@ -4711,18 +4743,22 @@
           <!-- Fila 2: Franja Vital Rápida (PG, CA, Inic, Vel, BC, Concentración y Magia si es lanzador) -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.08] font-mono-num text-xs">
             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <div class="flex items-center gap-1 bg-stone-950/90 border border-[#8f1119]/55 rounded-lg px-2 py-1">
+              <div class="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-1.5 sm:gap-1 bg-stone-950/90 border border-[#8f1119]/55 rounded-lg px-2.5 sm:px-2 py-1.5 sm:py-1">
                 <span class="text-[11px] uppercase text-[#e39aa1] font-bold">PG</span>
-                <button type="button" data-hp-delta="-5" data-hp-pj="${c.id}" class="px-1.5 py-0.5 rounded bg-stone-900 hover:bg-[#460408] border border-stone-700 text-[11px] font-bold text-[#e39aa1]">-5</button>
-                <button type="button" data-hp-delta="-1" data-hp-pj="${c.id}" class="px-1.5 py-0.5 rounded bg-stone-900 hover:bg-[#460408] border border-stone-700 text-[11px] font-bold text-[#e39aa1]">-1</button>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-hp-delta="-5" data-hp-pj="${c.id}" class="min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 px-2 sm:px-1.5 py-1 sm:py-0.5 rounded bg-stone-900 hover:bg-[#460408] border border-stone-700 text-xs sm:text-[11px] font-bold text-[#e39aa1]">-5</button>
+                  <button type="button" data-hp-delta="-1" data-hp-pj="${c.id}" class="min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 px-2 sm:px-1.5 py-1 sm:py-0.5 rounded bg-stone-900 hover:bg-[#460408] border border-stone-700 text-xs sm:text-[11px] font-bold text-[#e39aa1]">-1</button>
+                </div>
                 <div class="px-1.5 text-center">
                   <span class="font-bold text-stone-100 block leading-none">${curHp}/${maxHp}</span>
-                  <div class="w-14 h-1 bg-stone-800 rounded-full overflow-hidden mt-1">
+                  <div class="w-16 sm:w-14 h-1.5 sm:h-1 bg-stone-800 rounded-full overflow-hidden mt-1">
                     <div class="bg-gradient-to-r ${hpBarColor} h-full" style="width: ${hpPct}%"></div>
                   </div>
                 </div>
-                <button type="button" data-hp-delta="1" data-hp-pj="${c.id}" class="px-1.5 py-0.5 rounded bg-stone-900 hover:bg-[#78917D]/25 border border-stone-700 text-[11px] font-bold text-[#78917D]">+1</button>
-                <button type="button" data-hp-delta="5" data-hp-pj="${c.id}" class="px-1.5 py-0.5 rounded bg-stone-900 hover:bg-[#78917D]/25 border border-stone-700 text-[11px] font-bold text-[#78917D]">+5</button>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-hp-delta="1" data-hp-pj="${c.id}" class="min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 px-2 sm:px-1.5 py-1 sm:py-0.5 rounded bg-stone-900 hover:bg-[#78917D]/25 border border-stone-700 text-xs sm:text-[11px] font-bold text-[#78917D]">+1</button>
+                  <button type="button" data-hp-delta="5" data-hp-pj="${c.id}" class="min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 px-2 sm:px-1.5 py-1 sm:py-0.5 rounded bg-stone-900 hover:bg-[#78917D]/25 border border-stone-700 text-xs sm:text-[11px] font-bold text-[#78917D]">+5</button>
+                </div>
                 ${(c.tempHp || 0) > 0 ? `<span class="ml-1 text-[11px] text-[#B99A62] font-bold">+${c.tempHp}T</span>` : ''}
               </div>
 
@@ -4749,7 +4785,7 @@
 
           <!-- Barra de 4 Menús Internos de la Hoja -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-            <button type="button" data-sheet-subtab="general" class="sheet-subtab-btn ${state.activeSheetSubtab === 'general' ? 'active' : ''} px-3 py-2.5 rounded-lg border border-white/[0.09] bg-stone-900/90 font-mono-num text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition">
+            <button type="button" data-sheet-subtab="general" class="sheet-subtab-btn ${state.activeSheetSubtab === 'general' ? 'active' : ''} min-h-[42px] px-2 sm:px-3 py-2.5 rounded-lg border border-white/[0.09] bg-stone-900/90 font-mono-num text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition">
               <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 shrink-0"></i>
               <span class="truncate">Atributos y Hab.</span>
             </button>
@@ -5226,10 +5262,10 @@
                 </div>
               `}
               ${isDm ? `
-                <div class="no-print grid grid-cols-12 gap-1.5 text-xs">
-                  <input id="newConsNameInput" type="text" placeholder="Ej.: Poción de Curación, Flechas..." class="col-span-7 bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-stone-100" />
-                  <input id="newConsQtyInput" type="number" min="0" value="1" class="col-span-2 bg-stone-900 border border-stone-700 rounded-lg px-2 py-1.5 text-stone-100 font-mono-num text-center" />
-                  <button type="button" data-add-cons-pj="${c.id}" class="col-span-3 rounded-lg btn-luxury-outline font-mono-num text-[11px] uppercase font-bold">+ Añadir</button>
+                <div class="no-print grid grid-cols-2 sm:grid-cols-12 gap-2 sm:gap-1.5 text-xs">
+                  <input id="newConsNameInput" type="text" placeholder="Ej.: Poción de Curación, Flechas..." class="col-span-2 sm:col-span-7 bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-stone-100" />
+                  <input id="newConsQtyInput" type="number" min="0" value="1" class="col-span-1 sm:col-span-2 bg-stone-900 border border-stone-700 rounded-lg px-2 py-1.5 text-stone-100 font-mono-num text-center" />
+                  <button type="button" data-add-cons-pj="${c.id}" class="col-span-1 sm:col-span-3 py-2 sm:py-1.5 rounded-lg btn-luxury-outline font-mono-num text-[11px] uppercase font-bold">+ Añadir</button>
                 </div>
               ` : ''}
             </div>
@@ -5445,39 +5481,114 @@
       }
 
       const c = ensureChar2024Fields(state.diablos.find(d => d.id === state.inspectedPjId) || state.diablos[0]);
-      const pInfo = c.personality || { traits: '', ideals: '', bonds: '', flaws: '', backstory: '', features: '' };
+      const pInfo = c.personality || { traits: '', ideals: '', bonds: '', flaws: '', backstory: '', features: '', pillarsLocked: false, unlockRequested: false };
+      const pillarsLocked = Boolean(pInfo.pillarsLocked);
+      const unlockRequested = Boolean(pInfo.unlockRequested);
+      const canEditPillars = isDm || !pillarsLocked;
       const bgData = findTrasfondoByValue(c.trasfondo || '');
-      const renderBgPicker = (fieldId, currentText, rawOptions, accentClass) => {
-        const opts = parseTrasfondoOptions(rawOptions);
-        if (!bgData || opts.length === 0) return '';
-        const isOpen = !String(currentText || '').trim();
+
+      const parsePillarItems = (raw) => String(raw || '')
+        .split(/\r?\n/)
+        .map(s => s.replace(/^\s*[•\-\*]\s*/, '').trim())
+        .filter(Boolean);
+
+      const renderPillarTableCard = ({ key, num, title, icon, accentClass, borderAccent, placeholder, rawBgOptions }) => {
+        const items = parsePillarItems(pInfo[key]);
+        const bgOpts = parseTrasfondoOptions(rawBgOptions || '');
+        const bgSet = new Set(bgOpts.map(o => o.trim()));
         return `
-          <details class="mt-2 rounded border border-white/[0.08] bg-stone-950/60" ${isOpen ? 'open' : ''}>
-            <summary class="cursor-pointer select-none px-3 py-2 text-[11px] font-mono-num uppercase tracking-wider ${accentClass} flex items-center justify-between gap-2">
-              <span>Opciones de ${escHtml(bgData.nombre)} (1d4 — haz clic para elegir)</span>
-              <span class="text-stone-500 text-[11px]">${opts.length} opciones</span>
-            </summary>
-            <div class="px-2.5 pb-2.5 pt-1 space-y-1.5 border-t border-white/[0.06]">
-              ${opts.map((opt, idx) => {
-                const isSelected = String(currentText || '').trim() === opt.trim();
-                return `
-                  <button type="button" data-pick-bg-target="${fieldId}" data-pick-bg-text="${escHtml(opt)}"
-                    class="w-full text-left px-3 py-2 rounded-lg text-xs leading-snug transition flex items-start gap-2 border ${isSelected ? 'bg-[#B99A62]/20 border-[#B99A62]/60 text-stone-100' : 'bg-stone-900/70 hover:bg-stone-800/90 border-white/[0.06] text-stone-300'}">
-                    <span class="font-mono-num text-[11px] font-bold px-1.5 py-0.5 rounded bg-stone-950/90 border border-white/[0.1] ${accentClass} shrink-0">${idx + 1}</span>
-                    <span class="flex-1">${escHtml(opt)}</span>
-                  </button>
-                `;
-              }).join('')}
+          <div class="bento-inset rounded p-3 sm:p-4 space-y-3 border ${borderAccent}">
+            <div class="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <i data-lucide="${icon}" class="w-3.5 h-3.5 ${accentClass} shrink-0"></i>
+                <span class="text-[11px] uppercase tracking-wider ${accentClass} font-bold truncate">${num}. ${title}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="font-mono-num text-[11px] px-1.5 py-0.5 rounded bg-stone-950/80 border border-white/[0.08] text-stone-300">${items.length}</span>
+                ${pillarsLocked && !isDm ? `<span class="font-mono-num text-[10px] uppercase px-1.5 py-0.5 rounded bg-[#2b0508]/80 border border-[#8f1119]/50 text-[#e39aa1]">Sellado</span>` : ''}
+              </div>
             </div>
-          </details>
+
+            ${items.length > 0 ? `
+              <div class="rounded border border-white/[0.08] bg-stone-950/75 overflow-hidden">
+                <table class="pillar-table w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-white/[0.08] bg-stone-900/80 font-mono-num text-[10px] uppercase tracking-wider text-stone-400">
+                      <th class="py-1.5 px-2 w-7 text-center">#</th>
+                      <th class="py-1.5 px-2">Detalle</th>
+                      <th class="py-1.5 px-2 hidden sm:table-cell w-24 text-center">Origen</th>
+                      ${canEditPillars ? `<th class="py-1.5 px-1.5 w-10 text-center"></th>` : ''}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/[0.06]">
+                    ${items.map((item, idx) => {
+                      const fromBg = bgSet.has(item.trim());
+                      return `
+                        <tr class="hover:bg-white/[0.02] align-top">
+                          <td class="py-2 px-2 text-center font-mono-num text-[11px] text-stone-400 font-semibold">${idx + 1}</td>
+                          <td class="py-2 px-2 text-stone-100 leading-snug">
+                            <span>${escHtml(item)}</span>
+                            <span class="sm:hidden block mt-1 font-mono-num text-[10px] uppercase tracking-wider ${fromBg ? 'text-[#c4a468]' : 'text-stone-400'}">${fromBg ? 'Trasfondo' : 'Personalizado'}</span>
+                          </td>
+                          <td class="py-2 px-2 hidden sm:table-cell text-center">
+                            <span class="font-mono-num text-[10px] uppercase px-1.5 py-0.5 rounded border ${fromBg ? 'bg-[#B99A62]/15 border-[#B99A62]/40 text-[#e6cf9b]' : 'bg-stone-900 border-white/[0.1] text-stone-300'}">${fromBg ? 'Trasfondo' : 'Propio'}</span>
+                          </td>
+                          ${canEditPillars ? `
+                            <td class="py-1.5 px-1 text-center">
+                              <button type="button" data-pillar-del-key="${key}" data-pillar-del-idx="${idx}" data-pillar-pj="${c.id}" aria-label="Quitar elemento ${idx + 1}" class="pillar-action-btn inline-flex items-center justify-center w-8 h-8 rounded bg-stone-900/90 hover:bg-[#460408] border border-white/[0.08] text-stone-400 hover:text-white transition">✕</button>
+                            </td>
+                          ` : ''}
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : `
+              <div class="rounded border border-dashed border-white/[0.1] bg-stone-950/50 px-3 py-3 text-xs text-stone-400 text-center">
+                ${canEditPillars ? 'Sin registros todavía. Elige opciones del trasfondo o agrega uno personalizado abajo.' : 'Sin registros sellados en este pilar.'}
+              </div>
+            `}
+
+            ${canEditPillars ? `
+              <div class="flex items-stretch gap-1.5 pt-0.5">
+                <input type="text" data-pillar-custom-input="${key}" data-pillar-pj="${c.id}" placeholder="${escHtml(placeholder)}" class="flex-1 min-w-0 bg-stone-900/90 border border-white/[0.1] rounded px-3 py-2 text-stone-100 text-xs placeholder:text-stone-500" />
+                <button type="button" data-pillar-add-custom="${key}" data-pillar-pj="${c.id}" class="px-3 py-2 rounded btn-luxury-outline font-mono-num text-[11px] uppercase font-bold shrink-0 whitespace-nowrap">+ Añadir</button>
+              </div>
+
+              ${bgData && bgOpts.length > 0 ? `
+                <details class="rounded border border-white/[0.08] bg-stone-950/60" ${items.length === 0 ? 'open' : ''}>
+                  <summary class="cursor-pointer select-none px-3 py-2.5 text-[11px] font-mono-num uppercase tracking-wider ${accentClass} flex items-center justify-between gap-2">
+                    <span class="truncate">Trasfondo: ${escHtml(bgData.nombre)}</span>
+                    <span class="text-stone-400 text-[10px] shrink-0">${bgOpts.length} opc. ▾</span>
+                  </summary>
+                  <div class="px-2 pb-2 pt-1.5 space-y-1.5 border-t border-white/[0.06]">
+                    ${bgOpts.map((opt, idx) => {
+                      const cleanOpt = opt.trim();
+                      const isSelected = items.includes(cleanOpt);
+                      return `
+                        <button type="button" data-pillar-toggle-bg="${key}" data-pillar-pj="${c.id}" data-pillar-text="${escHtml(cleanOpt)}" aria-pressed="${isSelected ? 'true' : 'false'}"
+                          class="w-full text-left px-2.5 py-2.5 rounded text-xs leading-snug transition flex items-start gap-2 border ${isSelected ? 'bg-[#B99A62]/20 border-[#B99A62]/60 text-stone-100' : 'bg-stone-900/75 hover:bg-stone-800/90 border-white/[0.07] text-stone-300'}">
+                          <span class="font-mono-num text-[11px] font-bold w-6 h-6 rounded flex items-center justify-center bg-stone-950/90 border ${isSelected ? 'border-[#B99A62] text-[#e6cf9b]' : 'border-white/[0.1] ' + accentClass} shrink-0">${isSelected ? '✓' : (idx + 1)}</span>
+                          <span class="flex-1 break-words">${escHtml(cleanOpt)}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </details>
+              ` : ''}
+            ` : ''}
+          </div>
         `;
       };
 
+      const totalPillarsCount = ['traits', 'ideals', 'bonds', 'flaws'].reduce((acc, k) => acc + parsePillarItems(pInfo[k]).length, 0);
+
       container.innerHTML = `
         <!-- Cabecera Compacta de Identidad + Acceso a Hoja 5e -->
-        <div class="luxury-card rounded p-4 sm:p-5 border-[#B99A62]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-14 h-16 rounded overflow-hidden border border-[#B99A62]/45 bg-stone-950/90 shrink-0 flex items-center justify-center">
+        <div class="luxury-card rounded p-3 sm:p-5 border-[#B99A62]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-14 sm:w-14 sm:h-16 rounded overflow-hidden border border-[#B99A62]/45 bg-stone-950/90 shrink-0 flex items-center justify-center">
               ${normalizeImageUrl(c.portraitUrl) ? `
                 <img loading="lazy" decoding="async" src="${escHtml(normalizeImageUrl(c.portraitUrl))}" alt="Retrato de ${escHtml(c.nombre)}" class="w-full h-full object-cover" />
               ` : `
@@ -5485,88 +5596,140 @@
               `}
             </div>
             <div class="min-w-0 space-y-0.5">
-              <div class="flex items-center gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#2b0508] text-wine-bright border border-[#B99A62]/60">${c.id} • ${escHtml(c.escuadron)}</span>
                 <span class="text-xs text-stone-400">Trasfondo: <strong class="text-stone-200">${escHtml(c.trasfondo || 'Por definir')}</strong></span>
               </div>
-              <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-stone-100 truncate">${escHtml(c.nombre)}</h3>
-              <p class="text-xs text-stone-300 truncate">${escHtml(c.maldicion || 'Por elegir')} · ${escHtml(c.clase || 'Por elegir')} (Nivel ${c.nivel})</p>
+              <h3 class="font-editorial text-xl sm:text-3xl font-bold text-stone-100 leading-tight break-words sm:truncate">${escHtml(c.nombre)}</h3>
+              <p class="text-xs text-stone-300 leading-snug sm:truncate">${escHtml(c.maldicion || 'Por elegir')} · ${escHtml(c.clase || 'Por elegir')} (Nivel ${c.nivel})</p>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" data-goto-tab="mi-diablo" class="px-3.5 py-2 rounded bg-stone-900 hover:bg-stone-800 border border-white/[0.14] text-stone-200 font-mono-num text-xs uppercase tracking-wider flex items-center gap-1.5 transition">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-goto-tab="mi-diablo" class="px-3 py-2.5 sm:py-2 rounded bg-stone-900 hover:bg-stone-800 border border-white/[0.14] text-stone-200 font-mono-num text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition">
               <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#B99A62]"></i>
-              <span>Ver Hoja 5e</span>
+              <span>Hoja 5e</span>
             </button>
-            <button data-save-inline-story="${c.id}" type="button" class="px-4 py-2 rounded btn-luxury-gold font-bold text-xs flex items-center gap-1.5">
+            <button data-save-inline-story="${c.id}" type="button" class="px-3.5 py-2.5 sm:py-2 rounded btn-luxury-gold font-bold text-xs flex items-center justify-center gap-1.5">
               <i data-lucide="save" class="w-3.5 h-3.5"></i>
-              <span>Guardar Historia</span>
+              <span>Guardar</span>
             </button>
           </div>
         </div>
 
         ${bgData ? `
         <!-- Guía de Trasfondo del Personaje (Solo Lectura) -->
-        <div class="luxury-card rounded p-4 sm:p-5 border-[#B99A62]/30 space-y-2.5 text-xs">
+        <div class="luxury-card rounded p-3 sm:p-5 border-[#B99A62]/30 space-y-2.5 text-xs">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2">
               <i data-lucide="book-open" class="w-4 h-4 text-[#B99A62]"></i>
-              <span class="font-mono-num text-[11px] uppercase tracking-widest text-[#B99A62] font-bold">Trasfondo Asignado: ${escHtml(bgData.nombre)}</span>
+              <span class="font-mono-num text-[11px] uppercase tracking-widest text-[#B99A62] font-bold">Trasfondo: ${escHtml(bgData.nombre)}</span>
             </div>
             <span class="font-mono-num text-[11px] text-stone-400">${escHtml(bgData.manual)} (${escHtml(bgData.edicion)})</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
-            ${bgData.modificadoresAtributos ? `<div class="bento-inset rounded p-2.5"><div class="text-[11px] uppercase tracking-wider text-stone-400">Atributos</div><div class="text-stone-100 mt-0.5">${escHtml(bgData.modificadoresAtributos)}</div></div>` : ''}
-            ${bgData.doteOrigen ? `<div class="bento-inset rounded p-2.5"><div class="text-[11px] uppercase tracking-wider text-stone-400">Dote / Rasgo</div><div class="text-stone-100 mt-0.5">${escHtml(bgData.doteOrigen)}</div></div>` : ''}
-            ${bgData.habilidades ? `<div class="bento-inset rounded p-2.5"><div class="text-[11px] uppercase tracking-wider text-stone-400">Habilidades</div><div class="text-stone-100 mt-0.5">${escHtml(bgData.habilidades)}</div></div>` : ''}
-            ${bgData.herramientasIdiomas ? `<div class="bento-inset rounded p-2.5"><div class="text-[11px] uppercase tracking-wider text-stone-400">Herramientas / Idiomas</div><div class="text-stone-100 mt-0.5">${escHtml(bgData.herramientasIdiomas)}</div></div>` : ''}
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
+            ${bgData.modificadoresAtributos ? `<div class="bento-inset rounded p-2"><div class="text-[10px] uppercase tracking-wider text-stone-400">Atributos</div><div class="text-stone-100 mt-0.5 leading-snug">${escHtml(bgData.modificadoresAtributos)}</div></div>` : ''}
+            ${bgData.doteOrigen ? `<div class="bento-inset rounded p-2"><div class="text-[10px] uppercase tracking-wider text-stone-400">Dote / Rasgo</div><div class="text-stone-100 mt-0.5 leading-snug">${escHtml(bgData.doteOrigen)}</div></div>` : ''}
+            ${bgData.habilidades ? `<div class="bento-inset rounded p-2"><div class="text-[10px] uppercase tracking-wider text-stone-400">Habilidades</div><div class="text-stone-100 mt-0.5 leading-snug">${escHtml(bgData.habilidades)}</div></div>` : ''}
+            ${bgData.herramientasIdiomas ? `<div class="bento-inset rounded p-2"><div class="text-[10px] uppercase tracking-wider text-stone-400">Herram. / Idiomas</div><div class="text-stone-100 mt-0.5 leading-snug">${escHtml(bgData.herramientasIdiomas)}</div></div>` : ''}
           </div>
-          <p class="text-[11px] text-stone-400">Elige 1 opción por cada pilar (o tira 1d4 físico en mesa) y edítala libremente antes de pulsar <strong class="text-stone-200">Guardar Historia</strong>.</p>
         </div>
         ` : `
-          <div class="bento-inset rounded border border-[#c4a468]/35 px-4 py-3 text-xs text-stone-300 flex items-center justify-between gap-3">
-            <span>Este personaje aún no tiene un <strong class="text-[#c4a468]">Trasfondo</strong> del catálogo asignado. Cuando el DM le asigne uno en <em>Configurar Hoja</em>, aquí aparecerán automáticamente sus 4 listas elegibles (Rasgos, Ideales, Vínculos y Defectos).</span>
+          <div class="bento-inset rounded border border-[#c4a468]/35 px-3.5 py-3 text-xs text-stone-300">
+            Este personaje aún no tiene un <strong class="text-[#c4a468]">Trasfondo</strong> del catálogo asignado. Igual puedes agregar rasgos, ideales, vínculos y defectos personalizados abajo; cuando el DM asigne un trasfondo, aparecerán también sus opciones rápidas.
           </div>
         `}
 
-        <!-- 4 Pilares de Rol + Biografía Completa -->
-        <div class="luxury-card rounded p-5 sm:p-7 space-y-6 border-[#B99A62]/30">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div class="bento-inset rounded p-4 space-y-2">
-              <label for="inlineTraitsInput" class="text-[11px] uppercase tracking-widest text-wine-bright font-bold flex items-center gap-1.5">
-                <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-                <span>1. Rasgos de Personalidad</span>
-              </label>
-              <textarea id="inlineTraitsInput" rows="3" placeholder="¿Cómo habla, qué hábitos, manías o actitud muestra tu personaje?" class="w-full bg-stone-900/90 border border-white/[0.08] rounded px-3.5 py-2.5 text-stone-100 leading-relaxed">${pInfo.traits || ''}</textarea>
-              ${renderBgPicker('inlineTraitsInput', pInfo.traits, bgData ? bgData.rasgosPersonalidad : '', 'text-wine-bright')}
+        <!-- 4 Pilares de Rol en Tablas + Sello Único + Biografía Completa -->
+        <div class="luxury-card rounded p-3 sm:p-6 space-y-5 border-[#B99A62]/30">
+          <!-- Barra de Estado y Bloqueo de Pilares -->
+          <div class="rounded border ${unlockRequested && isDm ? 'border-[#c4a468]/70 bg-[#2b1f0c]/60' : (pillarsLocked ? 'border-[#8f1119]/45 bg-[#1b080a]/75' : 'border-[#78917D]/45 bg-[#111c15]/70')} p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-1.5 font-mono-num text-[11px] uppercase tracking-wider font-bold ${unlockRequested && isDm ? 'text-[#e6cf9b]' : (pillarsLocked ? 'text-wine-bright' : 'text-[#a3baaa]')}">
+                <i data-lucide="${pillarsLocked ? 'lock' : 'unlock'}" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>${pillarsLocked ? 'Pilares de Personaje Sellados' : 'Creación de Pilares Abierta'} (${totalPillarsCount})</span>
+              </div>
+              <p class="text-xs text-stone-300 leading-snug">
+                ${isDm
+                  ? (unlockRequested
+                      ? 'El jugador solicitó desbloqueo para modificar sus pilares. Como DM puedes editar directamente o aprobar el desbloqueo.'
+                      : (pillarsLocked
+                          ? 'El jugador tiene los pilares bloqueados en solo lectura. Como DM siempre puedes editar o desbloquearlos.'
+                          : 'El jugador puede elegir varias opciones del trasfondo o personalizadas hasta que confirme y selle sus pilares.'))
+                  : (pillarsLocked
+                      ? (unlockRequested
+                          ? 'Tu solicitud de desbloqueo ya fue enviada al DM. Cuando la apruebe podrás editar tus pilares.'
+                          : 'Tus Rasgos, Ideales, Vínculos y Defectos quedaron sellados al crear tu personaje. Para cambiarlos, solicita desbloqueo al DM.')
+                      : 'Añade todas las opciones del trasfondo o personalizadas que necesites. Al terminar, pulsa "Confirmar y Sellar Pilares".')}
+              </p>
             </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${isDm ? `
+                ${unlockRequested ? `
+                  <button type="button" data-dm-toggle-pillars-lock="${c.id}" data-lock-target="0" class="w-full sm:w-auto px-3.5 py-2 rounded btn-luxury-gold font-mono-num text-[11px] uppercase font-bold flex items-center justify-center gap-1.5">
+                    <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
+                    <span>Aprobar Desbloqueo</span>
+                  </button>
+                ` : `
+                  <button type="button" data-dm-toggle-pillars-lock="${c.id}" data-lock-target="${pillarsLocked ? '0' : '1'}" class="w-full sm:w-auto px-3.5 py-2 rounded ${pillarsLocked ? 'btn-luxury-gold font-bold' : 'btn-luxury-outline'} font-mono-num text-[11px] uppercase flex items-center justify-center gap-1.5">
+                    <i data-lucide="${pillarsLocked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
+                    <span>${pillarsLocked ? 'Desbloquear Jugador' : 'Bloquear Pilares'}</span>
+                  </button>
+                `}
+              ` : (pillarsLocked ? `
+                <button type="button" data-request-pillars-unlock="${c.id}" ${unlockRequested ? 'disabled' : ''} class="w-full sm:w-auto px-3.5 py-2 rounded ${unlockRequested ? 'bg-stone-900 border border-[#c4a468]/45 text-[#e6cf9b] opacity-85 cursor-not-allowed' : 'btn-luxury-outline hover:border-[#c4a468]'} font-mono-num text-[11px] uppercase font-semibold flex items-center justify-center gap-1.5">
+                  <i data-lucide="${unlockRequested ? 'clock' : 'key-round'}" class="w-3.5 h-3.5"></i>
+                  <span>${unlockRequested ? 'Solicitud Enviada al DM' : 'Solicitar Desbloqueo al DM'}</span>
+                </button>
+              ` : `
+                <button type="button" data-lock-pillars="${c.id}" class="w-full sm:w-auto px-4 py-2 rounded btn-luxury-gold font-mono-num text-[11px] uppercase font-bold flex items-center justify-center gap-1.5">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  <span>Confirmar y Sellar Pilares</span>
+                </button>
+              `)}
+            </div>
+          </div>
 
-            <div class="bento-inset rounded p-4 space-y-2">
-              <label for="inlineIdealsInput" class="text-[11px] uppercase tracking-widest text-[#78917D] font-bold flex items-center gap-1.5">
-                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
-                <span>2. Ideales y Valores</span>
-              </label>
-              <textarea id="inlineIdealsInput" rows="3" placeholder="¿Qué valores, código moral, fe o ambición guían sus decisiones?" class="w-full bg-stone-900/90 border border-white/[0.08] rounded px-3.5 py-2.5 text-stone-100 leading-relaxed">${pInfo.ideals || ''}</textarea>
-              ${renderBgPicker('inlineIdealsInput', pInfo.ideals, bgData ? bgData.ideales : '', 'text-[#78917D]')}
-            </div>
-
-            <div class="bento-inset rounded p-4 space-y-2">
-              <label for="inlineBondsInput" class="text-[11px] uppercase tracking-widest text-[#a58bb3] font-bold flex items-center gap-1.5">
-                <i data-lucide="link" class="w-3.5 h-3.5"></i>
-                <span>3. Vínculos (Personas, Juramentos o Reliquias)</span>
-              </label>
-              <textarea id="inlineBondsInput" rows="3" placeholder="¿A quién protege, a quién odia o qué deuda lo ata a la Capilla de la Santa Conveniencia?" class="w-full bg-stone-900/90 border border-white/[0.08] rounded px-3.5 py-2.5 text-stone-100 leading-relaxed">${pInfo.bonds || ''}</textarea>
-              ${renderBgPicker('inlineBondsInput', pInfo.bonds, bgData ? bgData.vinculos : '', 'text-[#a58bb3]')}
-            </div>
-
-            <div class="bento-inset rounded p-4 space-y-2">
-              <label for="inlineFlawsInput" class="text-[11px] uppercase tracking-widest text-[#d45b66] font-bold flex items-center gap-1.5">
-                <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-                <span>4. Defectos y Desventajas (Vicios o Debilidades)</span>
-              </label>
-              <textarea id="inlineFlawsInput" rows="3" placeholder="¿Qué vicio, fobia, tentación oscura o secreto pueden usar sus enemigos en su contra?" class="w-full bg-stone-900/90 border border-white/[0.08] rounded px-3.5 py-2.5 text-stone-100 leading-relaxed">${pInfo.flaws || ''}</textarea>
-              ${renderBgPicker('inlineFlawsInput', pInfo.flaws, bgData ? bgData.defectos : '', 'text-[#d45b66]')}
-            </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-4 text-xs">
+            ${renderPillarTableCard({
+              key: 'traits',
+              num: '1',
+              title: 'Rasgos de Personalidad',
+              icon: 'user-check',
+              accentClass: 'text-wine-bright',
+              borderAccent: 'border-[#8f1119]/35',
+              placeholder: 'Agregar rasgo personalizado...',
+              rawBgOptions: bgData ? bgData.rasgosPersonalidad : ''
+            })}
+            ${renderPillarTableCard({
+              key: 'ideals',
+              num: '2',
+              title: 'Ideales y Valores',
+              icon: 'compass',
+              accentClass: 'text-[#78917D]',
+              borderAccent: 'border-[#78917D]/35',
+              placeholder: 'Agregar ideal personalizado...',
+              rawBgOptions: bgData ? bgData.ideales : ''
+            })}
+            ${renderPillarTableCard({
+              key: 'bonds',
+              num: '3',
+              title: 'Vínculos',
+              icon: 'link',
+              accentClass: 'text-[#a58bb3]',
+              borderAccent: 'border-[#a58bb3]/35',
+              placeholder: 'Agregar vínculo personalizado...',
+              rawBgOptions: bgData ? bgData.vinculos : ''
+            })}
+            ${renderPillarTableCard({
+              key: 'flaws',
+              num: '4',
+              title: 'Defectos y Desventajas',
+              icon: 'flame',
+              accentClass: 'text-[#d45b66]',
+              borderAccent: 'border-[#d45b66]/35',
+              placeholder: 'Agregar defecto personalizado...',
+              rawBgOptions: bgData ? bgData.defectos : ''
+            })}
           </div>
 
           <!-- Historia Completa del Personaje -->
@@ -5859,7 +6022,7 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-6 gap-1 bento-inset rounded p-2 text-center text-[11px] font-mono-num">
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 sm:gap-1 bento-inset rounded p-2 text-center text-[11px] font-mono-num">
                 <div><span class="text-stone-400 block">FUE</span><strong class="text-stone-200">${st.str}</strong></div>
                 <div><span class="text-stone-400 block">DES</span><strong class="text-stone-200">${st.dex}</strong></div>
                 <div><span class="text-stone-400 block">CON</span><strong class="text-stone-200">${st.con}</strong></div>
@@ -6836,30 +6999,6 @@
           return;
         }
 
-        const saveStoryBtn = e.target.closest('button[data-save-inline-story]');
-        if (saveStoryBtn) {
-          const pjId = saveStoryBtn.getAttribute('data-save-inline-story');
-          const c = state.diablos.find(d => d.id === pjId);
-          if (!c) return;
-          const prevFeatures = (c.personality && c.personality.features) || '';
-          c.personality = {
-            traits: (document.getElementById('inlineTraitsInput') || {}).value || '',
-            ideals: (document.getElementById('inlineIdealsInput') || {}).value || '',
-            bonds: (document.getElementById('inlineBondsInput') || {}).value || '',
-            flaws: (document.getElementById('inlineFlawsInput') || {}).value || '',
-            backstory: (document.getElementById('inlineBackstoryInput') || {}).value || '',
-            features: isDmRole ? ((document.getElementById('inlineFeaturesInput') || {}).value || '') : prevFeatures
-          };
-          if (isDmRole) {
-            c.cicatrices = (document.getElementById('inlineScarsInput') || {}).value || '';
-          }
-          saveState();
-          renderAll();
-          showToast(`Historia, vínculos y valores de ${escHtml(c.nombre)} guardados.`);
-          await syncCharacterToSheet(c);
-          return;
-        }
-
         // Direct Seal Pip Click (0 to 6) -> Updates Grim Hollow Stage live
         const sealBtn = e.target.closest('button[data-set-seal]');
         if (sealBtn) {
@@ -7527,37 +7666,220 @@
             return;
           }
 
+          const parsePillarList = (raw) => String(raw || '')
+            .split(/\r?\n/)
+            .map(s => s.replace(/^\s*[•\-\*]\s*/, '').trim())
+            .filter(Boolean);
+          const serializePillarList = (list) => list.map(s => `• ${s}`).join('\n');
+          const ensurePersonalityObj = (c) => {
+            if (!c.personality || typeof c.personality !== 'object') {
+              c.personality = { traits: '', ideals: '', bonds: '', flaws: '', backstory: '', features: '', pillarsLocked: false, unlockRequested: false };
+            }
+            return c.personality;
+          };
+          const preserveOpenDraftFields = (c) => {
+            const p = ensurePersonalityObj(c);
+            const bsEl = document.getElementById('inlineBackstoryInput');
+            if (bsEl) p.backstory = bsEl.value;
+            if (isDmRole) {
+              const ftEl = document.getElementById('inlineFeaturesInput');
+              const scEl = document.getElementById('inlineScarsInput');
+              if (ftEl) p.features = ftEl.value;
+              if (scEl) c.cicatrices = scEl.value;
+            }
+          };
+
+          // Toggle background option into pillar table (no keyboard focus steal!)
+          const toggleBgBtn = e.target.closest('button[data-pillar-toggle-bg]');
+          if (toggleBgBtn) {
+            e.stopPropagation();
+            const key = toggleBgBtn.getAttribute('data-pillar-toggle-bg');
+            const pjId = toggleBgBtn.getAttribute('data-pillar-pj');
+            const text = (toggleBgBtn.getAttribute('data-pillar-text') || '').trim();
+            const c = state.diablos.find(d => d.id === pjId);
+            if (!c || !text) return;
+            const p = ensurePersonalityObj(c);
+            if (p.pillarsLocked && !isDmRole) {
+              showToast('Tus pilares están sellados. Solicita desbloqueo al DM.');
+              return;
+            }
+            preserveOpenDraftFields(c);
+            const list = parsePillarList(p[key]);
+            const idx = list.indexOf(text);
+            let removed = false;
+            if (idx >= 0) {
+              list.splice(idx, 1);
+              removed = true;
+            } else {
+              list.push(text);
+            }
+            p[key] = serializePillarList(list);
+            saveState();
+            renderMyCharacterStoryDashboard();
+            refreshIcons();
+            showToast(removed ? 'Opción quitada de la tabla.' : 'Opción añadida a la tabla.');
+            await syncCharacterToSheet(c);
+            return;
+          }
+
+          // Add custom option into pillar table
+          const addCustomBtn = e.target.closest('button[data-pillar-add-custom]');
+          if (addCustomBtn) {
+            e.stopPropagation();
+            const key = addCustomBtn.getAttribute('data-pillar-add-custom');
+            const pjId = addCustomBtn.getAttribute('data-pillar-pj');
+            const c = state.diablos.find(d => d.id === pjId);
+            if (!c) return;
+            const p = ensurePersonalityObj(c);
+            if (p.pillarsLocked && !isDmRole) {
+              showToast('Tus pilares están sellados. Solicita desbloqueo al DM.');
+              return;
+            }
+            const inp = storyDashEl.querySelector(`input[data-pillar-custom-input="${key}"][data-pillar-pj="${pjId}"]`);
+            const val = inp ? inp.value.trim() : '';
+            if (!val) {
+              showToast('Escribe el texto personalizado antes de añadir.');
+              return;
+            }
+            preserveOpenDraftFields(c);
+            const list = parsePillarList(p[key]);
+            if (!list.includes(val)) list.push(val);
+            p[key] = serializePillarList(list);
+            saveState();
+            renderMyCharacterStoryDashboard();
+            refreshIcons();
+            showToast('Elemento personalizado añadido a la tabla.');
+            await syncCharacterToSheet(c);
+            return;
+          }
+
+          // Remove item from pillar table
+          const delPillarBtn = e.target.closest('button[data-pillar-del-key]');
+          if (delPillarBtn) {
+            e.stopPropagation();
+            const key = delPillarBtn.getAttribute('data-pillar-del-key');
+            const idx = Number(delPillarBtn.getAttribute('data-pillar-del-idx'));
+            const pjId = delPillarBtn.getAttribute('data-pillar-pj');
+            const c = state.diablos.find(d => d.id === pjId);
+            if (!c) return;
+            const p = ensurePersonalityObj(c);
+            if (p.pillarsLocked && !isDmRole) {
+              showToast('Tus pilares están sellados. Solicita desbloqueo al DM.');
+              return;
+            }
+            preserveOpenDraftFields(c);
+            const list = parsePillarList(p[key]);
+            if (idx >= 0 && idx < list.length) {
+              list.splice(idx, 1);
+              p[key] = serializePillarList(list);
+              saveState();
+              renderMyCharacterStoryDashboard();
+              refreshIcons();
+              showToast('Elemento eliminado de la tabla.');
+              await syncCharacterToSheet(c);
+            }
+            return;
+          }
+
+          // Player confirms and permanently seals pillars (until DM unlocks)
+          const lockPillarsBtn = e.target.closest('button[data-lock-pillars]');
+          if (lockPillarsBtn) {
+            e.stopPropagation();
+            const pjId = lockPillarsBtn.getAttribute('data-lock-pillars');
+            const c = state.diablos.find(d => d.id === pjId);
+            if (!c) return;
+            const p = ensurePersonalityObj(c);
+            preserveOpenDraftFields(c);
+            const total = ['traits', 'ideals', 'bonds', 'flaws'].reduce((acc, k) => acc + parsePillarList(p[k]).length, 0);
+            if (total === 0) {
+              showToast('Añade al menos un rasgo, ideal, vínculo o defecto antes de sellar.');
+              return;
+            }
+            p.pillarsLocked = true;
+            p.unlockRequested = false;
+            saveState();
+            renderMyCharacterStoryDashboard();
+            refreshIcons();
+            showToast('Pilares confirmados y sellados. Solo el DM podrá desbloquearlos.');
+            await syncCharacterToSheet(c);
+            return;
+          }
+
+          // Player requests DM to unlock sealed pillars
+          const reqUnlockBtn = e.target.closest('button[data-request-pillars-unlock]');
+          if (reqUnlockBtn) {
+            e.stopPropagation();
+            const pjId = reqUnlockBtn.getAttribute('data-request-pillars-unlock');
+            const c = state.diablos.find(d => d.id === pjId);
+            if (!c) return;
+            const p = ensurePersonalityObj(c);
+            preserveOpenDraftFields(c);
+            p.unlockRequested = true;
+            saveState();
+            renderMyCharacterStoryDashboard();
+            refreshIcons();
+            showToast('Solicitud enviada al DM para desbloquear tus pilares.');
+            await syncCharacterToSheet(c);
+            return;
+          }
+
+          // DM toggles lock / approves player unlock request
+          const dmLockBtn = e.target.closest('button[data-dm-toggle-pillars-lock]');
+          if (dmLockBtn) {
+            e.stopPropagation();
+            if (!isDmRole) return;
+            const pjId = dmLockBtn.getAttribute('data-dm-toggle-pillars-lock');
+            const lockTarget = dmLockBtn.getAttribute('data-lock-target') === '1';
+            const c = state.diablos.find(d => d.id === pjId);
+            if (!c) return;
+            const p = ensurePersonalityObj(c);
+            preserveOpenDraftFields(c);
+            p.pillarsLocked = lockTarget;
+            p.unlockRequested = false;
+            saveState();
+            renderMyCharacterStoryDashboard();
+            refreshIcons();
+            showToast(lockTarget ? 'Pilares bloqueados para el jugador.' : 'Pilares desbloqueados para el jugador.');
+            await syncCharacterToSheet(c);
+            return;
+          }
+
           const saveStoryBtn = e.target.closest('button[data-save-inline-story]');
           if (saveStoryBtn) {
+            e.stopPropagation();
             const pjId = saveStoryBtn.getAttribute('data-save-inline-story');
             const c = state.diablos.find(d => d.id === pjId);
             if (!c) return;
-            const prevFeatures = (c.personality && c.personality.features) || '';
-            c.personality = {
-              traits: (document.getElementById('inlineTraitsInput') || {}).value || '',
-              ideals: (document.getElementById('inlineIdealsInput') || {}).value || '',
-              bonds: (document.getElementById('inlineBondsInput') || {}).value || '',
-              flaws: (document.getElementById('inlineFlawsInput') || {}).value || '',
-              backstory: (document.getElementById('inlineBackstoryInput') || {}).value || '',
-              features: isDmRole ? ((document.getElementById('inlineFeaturesInput') || {}).value || '') : prevFeatures
-            };
-            if (isDmRole) {
-              c.cicatrices = (document.getElementById('inlineScarsInput') || {}).value || '';
-            }
+            const p = ensurePersonalityObj(c);
+            preserveOpenDraftFields(c);
             saveState();
-            renderAll();
-            showToast(`Historia, vínculos y valores de ${escHtml(c.nombre)} guardados.`);
+            renderMyCharacterStoryDashboard();
+            refreshIcons();
+            showToast(`Historia y expediente de ${escHtml(c.nombre)} guardados.`);
             await syncCharacterToSheet(c);
             return;
           }
 
           const editBtn = e.target.closest('.btn-edit-my-char');
           if (editBtn) {
+            e.stopPropagation();
             if (!isDmRole) return;
             loadCharIntoModal(editBtn.getAttribute('data-my-edit'));
             document.getElementById('charModal').classList.remove('hidden');
             return;
           }
+        });
+
+        // Allow pressing Enter inside custom pillar input to add immediately
+        storyDashEl.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          const inp = e.target.closest('input[data-pillar-custom-input]');
+          if (!inp) return;
+          e.preventDefault();
+          const key = inp.getAttribute('data-pillar-custom-input');
+          const pjId = inp.getAttribute('data-pillar-pj');
+          const btn = storyDashEl.querySelector(`button[data-pillar-add-custom="${key}"][data-pillar-pj="${pjId}"]`);
+          if (btn) btn.click();
         });
       }
 
@@ -7837,21 +8159,62 @@
         const pickBtn = e.target.closest('[data-pick-bg-target]');
         if (!pickBtn) return;
         const targetId = pickBtn.getAttribute('data-pick-bg-target');
-        const pickedText = pickBtn.getAttribute('data-pick-bg-text') || '';
+        const pickedText = (pickBtn.getAttribute('data-pick-bg-text') || '').trim();
+        const isMulti = pickBtn.getAttribute('data-pick-bg-multi') === '1';
         const ta = document.getElementById(targetId);
-        if (!ta) return;
-        ta.value = pickedText;
-        ta.focus();
+        if (!ta || !pickedText) return;
         const detailsEl = pickBtn.closest('details');
-        if (detailsEl) {
-          detailsEl.querySelectorAll('[data-pick-bg-target]').forEach(b => {
-            b.classList.remove('bg-[#B99A62]/20', 'border-[#B99A62]/60', 'text-stone-100');
-            b.classList.add('bg-stone-900/70', 'border-white/[0.06]', 'text-stone-300');
-          });
-          pickBtn.classList.remove('bg-stone-900/70', 'border-white/[0.06]', 'text-stone-300');
-          pickBtn.classList.add('bg-[#B99A62]/20', 'border-[#B99A62]/60', 'text-stone-100');
+
+        if (isMulti) {
+          const stripBullet = (s) => String(s || '').replace(/^\s*[•\-\*]\s*/, '').trim();
+          const existingLines = String(ta.value || '')
+            .split(/\r?\n/)
+            .map(l => l.trim())
+            .filter(Boolean);
+          const matchIdx = existingLines.findIndex(l => stripBullet(l) === pickedText);
+          let nextLines;
+          let removed = false;
+          if (matchIdx >= 0) {
+            nextLines = existingLines.filter((_, idx) => idx !== matchIdx);
+            removed = true;
+          } else {
+            nextLines = existingLines.map(l => `• ${stripBullet(l)}`);
+            nextLines.push(`• ${pickedText}`);
+          }
+          ta.value = nextLines.join('\n');
+          ta.focus();
+          const activeSet = new Set(nextLines.map(stripBullet));
+          if (detailsEl) {
+            detailsEl.querySelectorAll('[data-pick-bg-target]').forEach(b => {
+              const txt = (b.getAttribute('data-pick-bg-text') || '').trim();
+              const selected = activeSet.has(txt);
+              b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+              b.classList.toggle('bg-[#B99A62]/20', selected);
+              b.classList.toggle('border-[#B99A62]/60', selected);
+              b.classList.toggle('text-stone-100', selected);
+              b.classList.toggle('bg-stone-900/70', !selected);
+              b.classList.toggle('border-white/[0.06]', !selected);
+              b.classList.toggle('text-stone-300', !selected);
+            });
+          }
+          showToast(removed
+            ? 'Viñeta quitada. Pulsa "Guardar Historia" para sincronizar.'
+            : 'Añadido con viñeta. Puedes elegir varios y pulsar "Guardar Historia".');
+        } else {
+          ta.value = pickedText;
+          ta.focus();
+          if (detailsEl) {
+            detailsEl.querySelectorAll('[data-pick-bg-target]').forEach(b => {
+              b.setAttribute('aria-pressed', 'false');
+              b.classList.remove('bg-[#B99A62]/20', 'border-[#B99A62]/60', 'text-stone-100');
+              b.classList.add('bg-stone-900/70', 'border-white/[0.06]', 'text-stone-300');
+            });
+            pickBtn.setAttribute('aria-pressed', 'true');
+            pickBtn.classList.remove('bg-stone-900/70', 'border-white/[0.06]', 'text-stone-300');
+            pickBtn.classList.add('bg-[#B99A62]/20', 'border-[#B99A62]/60', 'text-stone-100');
+          }
+          showToast('Opción seleccionada. Pulsa "Guardar Historia" para sincronizar.');
         }
-        showToast('Opción seleccionada. Pulsa "Guardar Historia" para sincronizar.');
       });
       const btnApplyBg = document.getElementById('btnApplyBackgroundPreset');
       if (btnApplyBg) {
@@ -8247,13 +8610,16 @@
         char.coins = document.getElementById('modalCoins').value.trim() || '0 po';
         char.savesProf = document.getElementById('modalSavesProf').value.split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
         char.skillsProf = normalizeSkillList(document.getElementById('modalSkillsSaves').value);
+        const prevPers = (char.personality && typeof char.personality === 'object') ? char.personality : {};
         char.personality = {
           traits: document.getElementById('modalPersonalityTraits').value.trim(),
           ideals: document.getElementById('modalIdeals').value.trim(),
           bonds: document.getElementById('modalBonds').value.trim(),
           flaws: document.getElementById('modalFlaws').value.trim(),
           backstory: document.getElementById('modalBackstory').value.trim(),
-          features: document.getElementById('modalFeaturesTraits').value.trim()
+          features: document.getElementById('modalFeaturesTraits').value.trim(),
+          pillarsLocked: Boolean(prevPers.pillarsLocked),
+          unlockRequested: Boolean(prevPers.unlockRequested)
         };
         char.cicatrices = document.getElementById('modalScars').value.trim();
         char.senses = document.getElementById('modalSenses').value.trim();
