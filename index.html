@@ -2,7 +2,7 @@
 <html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=1280, maximum-scale=5.0, user-scalable=yes" />
   <title>SANTA CONVENIENCIA — Archivo del Ministerio &amp; Hojas D&amp;D 5e</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -674,7 +674,7 @@
       </nav>
 
       <!-- Right Action Controls -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <button id="btnSyncNow" title="Sincronizar con Google Sheets" class="px-2.5 py-1.5 rounded btn-luxury-outline font-mono-num text-[11px] uppercase tracking-wider flex items-center gap-1.5">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span class="hidden xl:inline">Sheet</span>
@@ -686,12 +686,12 @@
         </a>
 
         <button id="syncStatusBadge" type="button" title="Conectado con Google Sheets (clic para actualizar)" aria-label="Estado de conexión con Google Sheets" class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-white/[0.08] bg-white/[0.02] hover:border-white/[0.22] hover:bg-white/[0.06] transition cursor-pointer"><span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] transition-all"></span></button>
-          <button id="btnOpenLoginModal" class="px-4 py-1.5 rounded-sm btn-luxury-gold font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] flex items-center gap-1.5">
+          <button id="btnOpenLoginModal" class="px-4 py-1.5 rounded-sm btn-luxury-gold font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           <span id="btnLoginLabel">Acceder</span>
           <span>[↗]</span>
         </button>
 
-        <button id="btnLogout" class="hidden px-3 py-1.5 rounded-sm bg-[#460408] hover:bg-[#72090F] border border-[#8f1119]/60 text-white font-mono-num text-[11px] uppercase tracking-wider font-semibold items-center gap-1.5 transition">
+        <button id="btnLogout" class="hidden px-3 py-1.5 rounded-sm bg-[#460408] hover:bg-[#72090F] border border-[#8f1119]/60 text-white font-mono-num text-[11px] uppercase tracking-wider font-semibold items-center gap-1.5 transition shrink-0 whitespace-nowrap">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Salir</span>
         </button>
@@ -4881,9 +4881,6 @@
               </div>
             ` : ''}
 
-            
-            </div>
-
             <!-- Estado Actual en Vivo (Resumen de Inspiración, Concentración, Agotamiento y Condiciones) -->
             <div class="luxury-card hud-corners rounded-sm p-4 space-y-3 border-white/[0.1]">
               <div class="flex items-center justify-between border-b border-white/[0.08] pb-2">
@@ -5367,9 +5364,6 @@
             </div>
           </div>
 
-          
-          </div>
-
           ${renderCharacterCompendiumCards(c)}
 
           <!-- Sello de Obediencia (0 a 6) -->
@@ -5512,11 +5506,6 @@
         </div>
 
         ${bgData ? `
-        ${!bgData ? `
-          <div class="bento-inset rounded border border-[#c4a468]/35 px-4 py-3 text-xs text-stone-300 flex items-center justify-between gap-3">
-            <span>Este personaje aún no tiene un <strong class="text-[#c4a468]">Trasfondo</strong> del catálogo asignado. Cuando el DM le asigne uno en <em>Configurar Hoja</em>, aquí aparecerán automáticamente sus 4 listas elegibles (Rasgos, Ideales, Vínculos y Defectos).</span>
-          </div>
-        ` : ''}
         <!-- Guía de Trasfondo del Personaje (Solo Lectura) -->
         <div class="luxury-card rounded p-4 sm:p-5 border-[#B99A62]/30 space-y-2.5 text-xs">
           <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -5534,7 +5523,11 @@
           </div>
           <p class="text-[11px] text-stone-400">Elige 1 opción por cada pilar (o tira 1d4 físico en mesa) y edítala libremente antes de pulsar <strong class="text-stone-200">Guardar Historia</strong>.</p>
         </div>
-        ` : ''}
+        ` : `
+          <div class="bento-inset rounded border border-[#c4a468]/35 px-4 py-3 text-xs text-stone-300 flex items-center justify-between gap-3">
+            <span>Este personaje aún no tiene un <strong class="text-[#c4a468]">Trasfondo</strong> del catálogo asignado. Cuando el DM le asigne uno en <em>Configurar Hoja</em>, aquí aparecerán automáticamente sus 4 listas elegibles (Rasgos, Ideales, Vínculos y Defectos).</span>
+          </div>
+        `}
 
         <!-- 4 Pilares de Rol + Biografía Completa -->
         <div class="luxury-card rounded p-5 sm:p-7 space-y-6 border-[#B99A62]/30">
